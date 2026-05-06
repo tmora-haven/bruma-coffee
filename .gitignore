@@ -1,0 +1,7 @@
+node_modules/
+dist/
+temporary screenshots/
+.DS_Store
+*.local
+.claude/
+public/images/test.jpg

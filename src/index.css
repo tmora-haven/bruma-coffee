@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-espresso text-cream font-serif antialiased overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar       { width: 3px; }
+  ::-webkit-scrollbar-track { @apply bg-ink; }
+  ::-webkit-scrollbar-thumb { @apply bg-terracotta-dark rounded-sm; }
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .fade-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196,98,45,0.22), transparent);
+  }
+
+  .grain {
+    position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 300px 300px;
+  }
+}
+
+/* ── Components ────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Nav */
+  .nav-link {
+    @apply font-mono text-cream-muted cursor-pointer transition-colors duration-200;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-link:hover { @apply text-cream; }
+
+  /* Cart button */
+  .cart-btn {
+    @apply relative bg-transparent border-none text-cream-dim cursor-pointer p-1.5 flex items-center transition-colors duration-200;
+  }
+  .cart-btn:hover { @apply text-cream; }
+
+  .cart-badge {
+    @apply absolute -top-0.5 -right-1 bg-terracotta text-white flex items-center justify-center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.5rem; font-weight: 500;
+    min-width: 15px; height: 15px;
+    border-radius: 8px; padding: 0 3px; line-height: 1;
+  }
+
+  /* Filter buttons */
+  .filter-btn {
+    @apply bg-transparent text-cream-muted cursor-pointer transition-all duration-200 shrink-0;
+    border: 1px solid rgba(196,98,45,0.18);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 7px 16px;
+  }
+  .filter-btn:hover { border-color: rgba(196,98,45,0.5); @apply text-cream; }
+  .filter-btn.active { @apply bg-terracotta border-terracotta text-cream; }
+  .filter-btn:focus-visible { outline: 1px solid #C4622D; outline-offset: 2px; }
+
+  /* Roast badges */
+  .roast-badge {
+    @apply inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.48rem; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 3px 8px;
+  }
+  .badge-light  { background: rgba(212,168,87,0.12);  color: #D4A857; border: 1px solid rgba(212,168,87,0.28); }
+  .badge-medium { background: rgba(196,98,45,0.12);   color: #D97B45; border: 1px solid rgba(196,98,45,0.28); }
+  .badge-dark   { background: rgba(255,255,255,0.04); color: #8a7a6a; border: 1px solid rgba(255,255,255,0.10); }
+  .badge-blend  { background: rgba(196,98,45,0.08);   color: #C4622D; border: 1px solid rgba(196,98,45,0.22); }
+  .badge-gear   { background: rgba(180,170,160,0.08); color: #9a8a7a; border: 1px solid rgba(180,170,160,0.15); }
+
+  /* Product card */
+  .product-card {
+    @apply flex flex-col bg-espresso-light transition-transform duration-300;
+    border: 1px solid transparent;
+    transition:
+      transform 0.35s cubic-bezier(0.34,1.56,0.64,1),
+      box-shadow 0.3s ease,
+      background 0.25s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-3px);
+    background: #281810;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 4px 20px rgba(196,98,45,0.07);
+    z-index: 1;
+  }
+
+  /* Add to cart */
+  .btn-add {
+    @apply w-full bg-transparent text-terracotta-light cursor-pointer transition-all duration-200;
+    border: 1px solid rgba(196,98,45,0.5);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 11px 16px;
+  }
+  .btn-add:hover  { @apply bg-terracotta text-cream border-terracotta; }
+  .btn-add:active { @apply bg-terracotta-dark border-terracotta-dark; }
+  .btn-add.added  { background: #3d6b3d; border-color: #4a8a4a; @apply text-cream; }
+  .btn-add:focus-visible { outline: 1px solid #C4622D; outline-offset: 2px; }
+
+  /* Primary CTA */
+  .btn-primary {
+    @apply inline-block bg-terracotta text-cream border-none cursor-pointer transition-colors duration-200;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 14px 32px;
+  }
+  .btn-primary:hover  { @apply bg-terracotta-light; }
+  .btn-primary:active { @apply bg-terracotta-dark; }
+
+  /* Checkout */
+  .btn-checkout {
+    @apply w-full bg-terracotta text-cream border-none cursor-pointer transition-colors duration-200;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 14px 24px;
+  }
+  .btn-checkout:hover  { @apply bg-terracotta-light; }
+  .btn-checkout:active { @apply bg-terracotta-dark; }
+
+  /* Section labels */
+  .eyebrow {
+    @apply font-mono text-terracotta uppercase;
+    font-size: 0.58rem; letter-spacing: 0.26em;
+  }
+
+  /* Cart overlay */
+  .cart-overlay {
+    @apply fixed inset-0 z-40 opacity-0 pointer-events-none transition-opacity duration-300;
+    background: rgba(8,4,2,0.72);
+    backdrop-filter: blur(5px);
+  }
+  .cart-overlay.open { @apply opacity-100 pointer-events-auto; }
+
+  /* Cart sidebar */
+  .cart-sidebar {
+    @apply fixed top-0 right-0 h-screen z-50 flex flex-col overflow-hidden;
+    width: 400px; max-width: 92vw;
+    background: #2E1B12;
+    border-left: 1px solid rgba(196,98,45,0.18);
+    transform: translateX(100%);
+    transition: transform 0.46s cubic-bezier(0.32,0.72,0,1);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+
+  /* Qty controls */
+  .qty-btn {
+    @apply bg-transparent text-terracotta-light cursor-pointer flex items-center justify-center transition-all duration-150;
+    width: 26px; height: 26px;
+    border: 1px solid rgba(196,98,45,0.25);
+    font-size: 0.9rem;
+  }
+  .qty-btn:hover  { @apply bg-terracotta text-white border-terracotta; }
+  .qty-btn:active { @apply bg-terracotta-dark; }
+
+  /* Footer links */
+  .footer-link {
+    @apply block cursor-pointer transition-colors duration-200;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #5a4a38; text-decoration: none;
+    margin-bottom: 12px;
+  }
+  .footer-link:hover { @apply text-terracotta-light; }
+}
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fu  { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+.fu1 { animation-delay: 0.08s; }
+.fu2 { animation-delay: 0.2s;  }
+.fu3 { animation-delay: 0.35s; }
+.fu4 { animation-delay: 0.5s;  }
+
+@keyframes steam {
+  0%   { transform: translateY(0) scaleX(1);    opacity: 0.55; }
+  50%  { transform: translateY(-22px) scaleX(1.5); opacity: 0.25; }
+  100% { transform: translateY(-44px) scaleX(0.7); opacity: 0; }
+}
+.steam {
+  position: absolute; width: 2px;
+  background: rgba(245,236,215,0.35);
+  border-radius: 2px;
+  animation: steam 2.2s ease-in infinite;
+}
